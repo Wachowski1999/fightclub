@@ -32,7 +32,9 @@ h2{margin:0;font:inherit;letter-spacing:inherit}
 .txt{margin:0 0 28px;color:#8d8d8d;max-width:52ch}
 .row{display:grid;gap:clamp(8px,1.2vw,16px);grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
 .row.one{grid-template-columns:minmax(0,480px)}
-.row.two{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));max-width:860px}
+.row.two{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));max-width:980px}
+.sub{margin:clamp(32px,5vw,56px) 0 14px}
+.row.four{max-width:980px}
 @media(min-width:900px){.row.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:899px){.row.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 footer{padding-bottom:48px;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:#555;text-align:center}
@@ -55,38 +57,42 @@ footer{padding-bottom:48px;font-size:12px;letter-spacing:.32em;text-transform:up
 
 <section class="pad" id="lucha">
  <div class="label"><span>02</span><h2>Lucha Libre</h2></div>
- <p class="txt">Eine Maske als Gesicht der Nacht, Namen in Blockrot auf altem Papier. Einmal Luchador, einmal Clara.</p>
- <div class="row two">
-  <a href="lucha-luchador.jpg"><img src="lucha-luchador.jpg" alt="Lucha-Plakat mit maskiertem Luchador" loading="lazy" width="1120" height="1400"></a>
+ <p class="txt">Clara Cuvé als Kämpferin hinter der Maske, Namen in Blockrot auf altem Papier.</p>
+ <div class="row one">
   <a href="lucha-clara.jpg"><img src="lucha-clara.jpg" alt="Lucha-Plakat mit Clara Cuvé in Maske" loading="lazy" width="1120" height="1400"></a>
  </div>
 </section>
 
-<section class="pad" id="wrestling">
- <div class="label"><span>03</span><h2>2000s Wrestling</h2></div>
- <p class="txt">Der leere Ring im Spotlight. Dunkel, ruhig, das Logo trägt. Rot oder Türkis, mit Draht in Rost oder Silber.</p>
- <div class="row four">
-  <a href="ring-rot.jpg"><img src="ring-rot.jpg" alt="Ring-Plakat rot" loading="lazy" width="1120" height="1400"></a>
-  <a href="ring-tuerkis.jpg"><img src="ring-tuerkis.jpg" alt="Ring-Plakat türkis" loading="lazy" width="1120" height="1400"></a>
-  <a href="ring-rot-draht.jpg"><img src="ring-rot-draht.jpg" alt="Ring-Plakat mit rostigem Stacheldraht, der hinter dem Logo durchläuft" loading="lazy" width="1120" height="1400"></a>
-  <a href="ring-tuerkis-silber.jpg"><img src="ring-tuerkis-silber.jpg" alt="Ring-Plakat türkis mit silbernem Stacheldraht hinter dem Logo" loading="lazy" width="1120" height="1400"></a>
- </div>
-</section>
-
-<section class="pad" id="ringside">
- <div class="label"><span>04</span><h2>Ringside</h2></div>
- <p class="txt">Ein echtes Foto aus dem Ring, eingefärbt wie ein kopierter Clubflyer. The crowd is the ring.</p>
- <div class="row one">
-  <a href="ringside.jpg"><img src="ringside.jpg" alt="Plakat mit rot eingefärbtem Foto aus dem Ring und türkiser Schrift" loading="lazy" width="1120" height="1400"></a>
- </div>
-</section>
-
 <section class="pad" id="club">
- <div class="label"><span>05</span><h2>Club Photo</h2></div>
+ <div class="label"><span>03</span><h2>Club Photo</h2></div>
  <p class="txt">Das Foto aus der letzten Nacht, fast schwarz gezogen. Nur Logo, Draht und Fight Card.</p>
  <div class="row two">
   <a href="foto-silber-rot.jpg"><img src="foto-silber-rot.jpg" alt="Plakat mit Clubfoto, silbernem Draht und roter Fight Card" loading="lazy" width="1120" height="1400"></a>
   <a href="foto-rost-tuerkis.jpg"><img src="foto-rost-tuerkis.jpg" alt="Plakat mit Clubfoto, rostigem Draht und türkiser Fight Card" loading="lazy" width="1120" height="1400"></a>
+ </div>
+</section>
+
+<section class="pad" id="wrestling">
+ <div class="label"><span>04</span><h2>2000s Wrestling</h2></div>
+ <p class="txt">Der leere Ring im Spotlight. Dunkel, ruhig, das Logo trägt. In Rot oder Türkis.</p>
+ <div class="row two">
+  <a href="ring-rot.jpg"><img src="ring-rot.jpg" alt="Ring-Plakat rot" loading="lazy" width="1120" height="1400"></a>
+  <a href="ring-tuerkis.jpg"><img src="ring-tuerkis.jpg" alt="Ring-Plakat türkis" loading="lazy" width="1120" height="1400"></a>
+ </div>
+ <p class="txt sub">Alternativen mit Stacheldraht, in Rost oder Silber.</p>
+ <div class="row four">
+  <a href="ring-rot-draht.jpg"><img src="ring-rot-draht.jpg" alt="Ring-Plakat rot mit rostigem Stacheldraht" loading="lazy" width="1120" height="1400"></a>
+  <a href="ring-tuerkis-draht.jpg"><img src="ring-tuerkis-draht.jpg" alt="Ring-Plakat türkis mit rostigem Stacheldraht" loading="lazy" width="1120" height="1400"></a>
+  <a href="ring-rot-silber.jpg"><img src="ring-rot-silber.jpg" alt="Ring-Plakat rot mit silbernem Stacheldraht" loading="lazy" width="1120" height="1400"></a>
+  <a href="ring-tuerkis-silber.jpg"><img src="ring-tuerkis-silber.jpg" alt="Ring-Plakat türkis mit silbernem Stacheldraht" loading="lazy" width="1120" height="1400"></a>
+ </div>
+</section>
+
+<section class="pad" id="ringside">
+ <div class="label"><span>05</span><h2>Ringside</h2></div>
+ <p class="txt">Ein echtes Foto aus dem Ring, rot wie ein kopierter Clubflyer. Unten alles weiß, nur die Akzente in Türkis. The crowd is the ring.</p>
+ <div class="row one">
+  <a href="ringside.jpg"><img src="ringside.jpg" alt="Plakat mit rot eingefärbtem Foto aus dem Ring, weißer Schrift und türkisen Akzenten" loading="lazy" width="1120" height="1400"></a>
  </div>
 </section>
 
