@@ -34,9 +34,14 @@ h2{margin:0;font:inherit;letter-spacing:inherit}
 .row.one{grid-template-columns:minmax(0,480px)}
 .row.two{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));max-width:980px}
 .sub{margin:clamp(32px,5vw,56px) 0 14px}
-.row.four{max-width:980px}
-@media(min-width:900px){.row.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:899px){.row.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.slides{max-width:480px}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.track a{flex:0 0 100%;scroll-snap-align:start}
+.nav{display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-weight:700;letter-spacing:.32em;font-size:13px;color:#8d8d8d}
+.nav button{background:none;border:0;color:#f1efe9;font:inherit;font-size:20px;letter-spacing:0;padding:10px 14px;cursor:pointer;min-width:44px;min-height:44px}
+.nav button:disabled{color:#333;cursor:default}
+.nav button:focus-visible{outline:1px solid #f1efe9}
 footer{padding-bottom:48px;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:#555;text-align:center}
 </style>
 </head>
@@ -80,11 +85,14 @@ footer{padding-bottom:48px;font-size:12px;letter-spacing:.32em;text-transform:up
   <a href="ring-tuerkis.jpg"><img src="ring-tuerkis.jpg" alt="Ring-Plakat türkis" loading="lazy" width="1120" height="1400"></a>
  </div>
  <p class="txt sub">Alternativen mit Stacheldraht, in Rost oder Silber.</p>
- <div class="row four">
+ <div class="slides" aria-roledescription="Slideshow">
+ <div class="track" tabindex="0">
   <a href="ring-rot-draht.jpg"><img src="ring-rot-draht.jpg" alt="Ring-Plakat rot mit rostigem Stacheldraht" loading="lazy" width="1120" height="1400"></a>
   <a href="ring-tuerkis-draht.jpg"><img src="ring-tuerkis-draht.jpg" alt="Ring-Plakat türkis mit rostigem Stacheldraht" loading="lazy" width="1120" height="1400"></a>
   <a href="ring-rot-silber.jpg"><img src="ring-rot-silber.jpg" alt="Ring-Plakat rot mit silbernem Stacheldraht" loading="lazy" width="1120" height="1400"></a>
   <a href="ring-tuerkis-silber.jpg"><img src="ring-tuerkis-silber.jpg" alt="Ring-Plakat türkis mit silbernem Stacheldraht" loading="lazy" width="1120" height="1400"></a>
+ </div>
+ <div class="nav"><button type="button" class="prev" aria-label="Vorheriges Plakat">←</button><span class="count">1 / 4</span><button type="button" class="next" aria-label="Nächstes Plakat">→</button></div>
  </div>
 </section>
 
@@ -97,5 +105,16 @@ footer{padding-bottom:48px;font-size:12px;letter-spacing:.32em;text-transform:up
 </section>
 
 <footer class="pad">Fight Club · Stand 29.12.26</footer>
+<script>
+document.querySelectorAll('.slides').forEach(function(w){
+ var t=w.querySelector('.track'),n=t.children.length,c=w.querySelector('.count'),p=w.querySelector('.prev'),x=w.querySelector('.next');
+ function i(){return Math.round(t.scrollLeft/t.clientWidth)}
+ function up(){var k=i();c.textContent=(k+1)+' / '+n;p.disabled=k==0;x.disabled=k==n-1}
+ function go(k){t.scrollTo({left:k*t.clientWidth,behavior:'smooth'})}
+ p.onclick=function(){go(i()-1)};x.onclick=function(){go(i()+1)};
+ t.addEventListener('keydown',function(e){if(e.key=='ArrowRight'){e.preventDefault();go(i()+1)}if(e.key=='ArrowLeft'){e.preventDefault();go(i()-1)}});
+ t.addEventListener('scroll',up,{passive:true});up();
+});
+</script>
 </body>
 </html>
